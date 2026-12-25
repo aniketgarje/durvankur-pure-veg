@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#123d28">
+<title>Durvankur | Engagement dashboard</title>
+<link rel="icon" href="logo.webp">
+<style>
+:root{color-scheme:light;--green:#123d28;--green2:#347752;--text:#213a2c;--muted:#66796e;--border:#e0e7de;--bg:#f5f6f0;--gold:#ba9350;--white:#fff}
+*{box-sizing:border-box}html{min-height:100%;background:var(--bg)}body{margin:0;color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);min-height:100svh}button,input,select{font:inherit}button{cursor:pointer}button:disabled{cursor:wait;opacity:.6}[hidden]{display:none!important}a{color:var(--green)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+header{background:var(--green);color:white;padding:20px max(22px,calc((100vw - 1120px)/2));display:flex;align-items:center;gap:14px;border-bottom:3px solid var(--gold)}
+.brand{width:48px;height:48px;flex:0 0 48px;position:relative;border-radius:50%;overflow:hidden;background:#123d28;box-shadow:0 0 0 1px #d7b85e}
+.brand img{position:absolute;width:152%;left:50%;top:50%;transform:translate(-50%,-51%)}
+header h1{font-family:Georgia,serif;font-size:23px;line-height:1.16;margin:0;color:white}header p{font-size:12px;color:#d8e8d9;margin:4px 0 0;letter-spacing:.5px}header .exit{margin-left:auto}
+header button{border:1px solid #a4bda9;background:transparent;color:#fff;border-radius:9px;padding:9px 14px;font-size:14px;font-weight:650}
+main{max-width:1120px;margin:auto;padding:28px 22px 48px}
+.card{background:white;border:1px solid var(--border);border-radius:16px;padding:22px;box-shadow:0 8px 26px #163a2310}
+.login{max-width:430px;margin:8vh auto 20px;padding:29px}
+.login h2{font:700 27px/1.2 Georgia,serif;color:var(--green);margin:0 0 9px}.login p{color:var(--muted);font-size:14px;line-height:1.6;margin:0 0 20px}
+.form-row{margin:16px 0}.form-row label{font-size:14px;font-weight:700;display:block;margin-bottom:7px}
+.form-row input{display:block;width:100%;border:1px solid #ccd8ce;border-radius:9px;padding:12px 13px;font-size:16px;background:#fff;color:var(--text)}
+.primary{display:block;width:100%;background:var(--green);color:#fff;border:0;border-radius:10px;padding:13px 16px;font-weight:700}
+.status{padding:12px 14px;border-radius:10px;font-size:14px;line-height:1.5;margin:14px 0;background:#eef3ec;color:var(--green)}
+.status.error{background:#fff0e8;color:#812d18}.status:empty{display:none}
+.return{display:inline-block;font-size:13px;margin-top:20px}
+.heading{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+.heading h2{font:700 30px/1.15 Georgia,serif;margin:0 0 7px;color:var(--green)}
+.heading p{font-size:14px;margin:0;color:var(--muted)}
+.range-selector{display:flex;gap:4px;background:#e6ece3;padding:4px;border-radius:11px;align-items:center}
+.range-selector button{border:0;border-radius:8px;padding:10px 13px;color:var(--green);background:transparent;font-weight:600;font-size:14px}
+.range-selector button[aria-pressed="true"]{background:var(--green);color:white;box-shadow:0 2px 7px #0d302020}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:15px 0 24px}
+.metric{padding:18px;background:white;border:1px solid var(--border);border-radius:15px;min-width:0}
+.metric-title{font-size:14px;color:var(--muted);margin:13px 0 5px;font-weight:600;line-height:1.3}
+.metric strong{display:block;font-size:clamp(29px,4vw,36px);color:var(--green);letter-spacing:-1px;font-variant-numeric:tabular-nums}
+.metric small{display:block;font-size:12px;color:var(--muted);margin-top:7px;line-height:1.35}
+.metric-icon{height:36px;width:36px;border-radius:10px;display:grid;place-items:center;line-height:1;font-size:19px;color:var(--green);background:#e8f1e8;font-weight:700}
+.metric:nth-child(2) .metric-icon{color:#986b18;background:#faf0d5}
+.metric:nth-child(3) .metric-icon{color:#b33d71;background:#f9e8ee}
+.metric:nth-child(4) .metric-icon{color:#217741;background:#e2f4e7}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.section-head h3{font-size:17px;color:var(--green);margin:0}
+.section-head small{color:var(--muted);font-size:13px}
+.chart{display:grid;grid-template-columns:repeat(auto-fit,minmax(8px,1fr));align-items:end;gap:7px;height:170px;border-bottom:1px solid var(--border);padding:0 6px 0;margin-bottom:8px;position:relative}
+.chart-col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;position:relative;min-width:0}
+.chart-col .bar{width:100%;max-width:42px;background:linear-gradient(180deg,#419366,#216340);border-radius:5px 5px 0 0;min-height:2px}
+.chart-col .bar.zero{background:#e6ece4}
+.chart-col .value{font-size:11px;font-variant-numeric:tabular-nums;color:var(--green);margin:0 0 5px}
+.chart-axis{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
+.table-card{margin-top:18px;padding:18px 22px}
+.scroll{overflow:auto}
+table{border-collapse:collapse;width:100%;min-width:510px;text-align:left;font-size:14px}thead{background:#f3f6f0;color:var(--green)}th,td{padding:12px 11px;border-bottom:1px solid #e7ebe4;text-align:right;font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left}tbody tr:last-child td{border-bottom:0}
+.empty{padding:22px 0;text-align:center;color:var(--muted);font-size:14px}
+.note{font-size:13px;color:var(--muted);line-height:1.65;margin:18px 2px 0}
+@media(max-width:720px){header{padding:16px}header h1{font-size:20px}.brand{width:42px;height:42px;flex-basis:42px}main{padding:20px 15px 36px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.metric{padding:14px}.heading h2{font-size:27px}.card{padding:17px}.chart{gap:3px}.chart-col .value{font-size:9px}.login{padding:25px}.table-card{padding:16px}.heading{align-items:flex-start}.range-selector{width:100%;display:grid;grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><img src="logo.webp" alt="" aria-hidden="true"></div>
+  <div><h1>Durvankur</h1><p>Restaurant engagement</p></div>
+  <div class="exit"><button id="logout" type="button" hidden>Sign out</button></div>
+</header>
+<main>
+  <section class="card login" id="login-view">
+    <h2>Admin sign in</h2>
+    <p>Sign in using the restaurant admin account to view engagement statistics.</p>
+    <form id="login-form">
+      <div class="form-row"><label for="email">Email</label><input id="email" type="email" placeholder="Admin email" autocomplete="username" required></div>
+      <div class="form-row"><label for="password">Password</label><input id="password" type="password" placeholder="Password" autocomplete="current-password" required></div>
+      <button class="primary" id="login-button" type="submit" disabled>Sign in</button>
+      <div class="status" role="status" id="login-status">Connecting to Firebase…</div>
+    </form>
+    <a class="return" href="./">Back to restaurant website</a>
+  </section>
+  <section id="dashboard" hidden>
+    <div class="heading">
+      <div><h2>Engagement overview</h2><p id="period-label">All dates in IST</p></div>
+      <div class="range-selector" aria-label="Reporting period">
+        <button type="button" data-period="1" aria-pressed="true">Today</button>
+        <button type="button" data-period="7" aria-pressed="false">Last 7 days</button>
+        <button type="button" data-period="30" aria-pressed="false">Last 30 days</button>
+      </div>
+    </div>
+    <div class="status" role="status" id="data-status">Loading engagement…</div>
+    <div class="metrics">
+      <article class="metric"><div class="metric-icon" aria-hidden="true">▥</div><h3 class="metric-title">Website visits</h3><strong id="visit">—</strong><small>Daily browser visits</small></article>
+      <article class="metric"><div class="metric-icon" aria-hidden="true">★</div><h3 class="metric-title">Google Review clicks</h3><strong id="google_review">—</strong><small>Daily browsers tapping Review</small></article>
+      <article class="metric"><div class="metric-icon" aria-hidden="true">◎</div><h3 class="metric-title">Instagram clicks</h3><strong id="instagram">—</strong><small>Daily browsers tapping Instagram</small></article>
+      <article class="metric"><div class="metric-icon" aria-hidden="true">✆</div><h3 class="metric-title">WhatsApp clicks</h3><strong id="whatsapp">—</strong><small>Daily browsers tapping WhatsApp</small></article>
+    </div>
+    <section class="card">
+      <div class="section-head"><h3>Daily website visits</h3><small>Anonymous browser counts</small></div>
+      <div class="chart" id="chart" aria-label="Bar chart of daily visits"></div>
+      <div class="chart-axis"><span id="axis-start"></span><span id="axis-end"></span></div>
+    </section>
+    <section class="card table-card">
+      <div class="section-head"><h3>Daily breakdown</h3><small>Most recent first</small></div>
+      <div class="scroll"><table>
+        <thead><tr><th>Date (IST)</th><th>Visits</th><th>Review</th><th>Instagram</th><th>WhatsApp</th></tr></thead>
+        <tbody id="daily-rows"></tbody>
+      </table></div>
+      <p class="empty" id="no-data" hidden>No tracked visits or clicks in this period.</p>
+    </section>
+    <p class="note">Each browser's anonymous Firebase identity is counted at most once per action per calendar day (IST). Totals for 7 and 30 days are sums of those daily counts, not distinct people across the entire period. Browser resets, blocked analytics, and deliberate repeated account creation can affect counts. Review and Instagram clicks do not confirm that customers posted a review or followed the account.</p>
+  </section>
+</main>
+<script type="module" src="./admin.js"></script>
+</body>
+</html>
